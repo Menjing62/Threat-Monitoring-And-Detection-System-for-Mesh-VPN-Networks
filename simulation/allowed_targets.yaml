@@ -1,0 +1,7 @@
+# The ONLY nodes the simulator may send traffic to. Names must match the
+# node names in the dashboard; addresses must be their mesh (100.64.x.x) IPs.
+# sim-node itself is deliberately not listed.
+targets:
+  node-a: 100.64.0.1
+  node-b: 100.64.0.2
+  node-c: 100.64.0.3

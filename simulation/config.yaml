@@ -1,0 +1,6 @@
+# Simulation runner settings (sim-node only) - same values as collector/config.yaml
+backend_url: "http://192.168.75.X:8000"   # LAN IP of the monitor VM
+api_key: "change-me-lab-key"              # must match API_KEY on the backend
+# Failed-authentication runs (FR21) may only target the lab's own Headscale,
+# on the monitor. Leave it out to disable that simulation type.
+login_server: "http://192.168.75.X:8080"

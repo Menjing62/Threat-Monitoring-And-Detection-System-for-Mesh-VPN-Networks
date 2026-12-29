@@ -1,0 +1,18 @@
+# FastAPI backend (monitor VM). Installed by deploy/install-service.sh,
+# which replaces __PROJECT__ and __USER__.
+[Unit]
+Description=Mesh VPN threat monitor - backend API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__PROJECT__/backend
+# Optional settings (API_KEY, SIMULATION_OPERATOR_KEY, ...); "-" = fine if missing.
+EnvironmentFile=-__PROJECT__/config/backend.env
+ExecStart=__PROJECT__/backend/venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

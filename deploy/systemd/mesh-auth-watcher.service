@@ -1,0 +1,19 @@
+# Auth watcher (monitor VM, FR10): reports Headscale join requests.
+[Unit]
+Description=Mesh VPN threat monitor - Headscale auth watcher
+After=headscale.service mesh-backend.service
+Wants=mesh-backend.service
+
+[Service]
+User=__USER__
+# Read access to the system journal without running as root.
+SupplementaryGroups=systemd-journal
+WorkingDirectory=__PROJECT__
+# API_KEY comes from here if you set one (the watcher reads it from the environment).
+EnvironmentFile=-__PROJECT__/config/backend.env
+ExecStart=__PROJECT__/backend/venv/bin/python collector/auth_watcher.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

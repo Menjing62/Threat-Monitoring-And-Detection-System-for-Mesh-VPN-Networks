@@ -1,0 +1,13 @@
+# Simulation runner (sim-node only). LABORATORY USE ONLY.
+# Deliberately NOT started at boot: start it only for a test or demo with
+#   sudo systemctl start mesh-sim-runner     and stop it afterwards.
+[Unit]
+Description=Mesh VPN threat monitor - LAB simulation runner (start manually)
+After=network-online.target tailscaled.service
+
+[Service]
+User=__USER__
+WorkingDirectory=__PROJECT__/simulation
+ExecStart=/usr/bin/python3 -u simulate.py runner
+Restart=on-failure
+RestartSec=10

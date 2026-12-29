@@ -1,0 +1,16 @@
+# React dashboard (monitor VM), served from the built files on port 5173.
+# Run "npm run build" in frontend/ after every change to the dashboard code.
+[Unit]
+Description=Mesh VPN threat monitor - web dashboard
+After=network-online.target mesh-backend.service
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__PROJECT__/frontend
+ExecStart=/usr/bin/env npm run preview -- --port 5173 --strictPort
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

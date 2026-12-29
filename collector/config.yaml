@@ -1,0 +1,6 @@
+# Collector agent settings - edit backend_url for your lab.
+backend_url: "http://192.168.75.X:8000"   # LAN IP of the monitor VM (NOT a mesh IP)
+api_key: "change-me-lab-key"              # must match API_KEY on the backend
+heartbeat_interval_seconds: 10
+interface: "tailscale0"                   # mesh interface to capture on
+telemetry_interval_seconds: 5             # flow aggregation window

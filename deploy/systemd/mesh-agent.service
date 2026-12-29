@@ -1,0 +1,16 @@
+# Collector agent (every mesh node). Runs as root: packet capture needs it.
+# If Tailscale restarts, the agent stops on purpose; systemd starts it again.
+[Unit]
+Description=Mesh VPN threat monitor - collector agent
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=__PROJECT__/collector
+ExecStart=/usr/bin/python3 agent.py config.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
